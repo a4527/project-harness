@@ -9,6 +9,7 @@
 - managed  : `<!-- harness:begin X -->` ~ `<!-- harness:end X -->` 구간만 갱신하고 나머지는 보존한다.
 - tool     : 스크립트·hook. 하네스가 마지막으로 쓴 그대로일 때만 새 버전으로 바꾼다
              (사람이 고쳤으면 건너뛰고 알린다. --force-tools로 덮어쓴다).
+- lines    : `.gitignore`처럼 줄 단위 파일. 없는 줄만 끝에 덧붙이고 기존 줄은 건드리지 않는다.
 - symlink  : 링크. 만들 수 없으면 디렉터리를 복사한다.
 
 사용법:
@@ -328,11 +329,27 @@ class Writer:
         path = self.target / dest
         if not path.exists():
             self._write(path, text, executable)
-            self.manifest[dest] = sha(text)
+            if kind != "lines":
+                self.manifest[dest] = sha(text)
             self.report.append(("생성", dest, ""))
             return
         current = path.read_text(encoding="utf-8")
-        if kind == "seed":
+        if kind == "lines":
+            have = {line.strip() for line in current.splitlines()}
+            missing = [
+                line
+                for line in text.splitlines()
+                if line.strip()
+                and not line.startswith("#")
+                and line.strip() not in have
+            ]
+            if not missing:
+                self.report.append(("유지", dest, "변경 없음"))
+            else:
+                block = "\n# project-harness가 추가\n" + "\n".join(missing) + "\n"
+                self._write(path, current.rstrip("\n") + "\n" + block, executable)
+                self.report.append(("갱신", dest, f"{len(missing)}줄 추가"))
+        elif kind == "seed":
             self.report.append(("유지", dest, "이미 있음(사람 소유)"))
         elif kind == "managed":
             merged = merge_regions(current, text)

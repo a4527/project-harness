@@ -48,9 +48,11 @@ skills/project-harness/
   modules.json        # 모듈·프리셋 정의
   references/         # 인터뷰, 모듈 기준, MCP 추천
   scripts/            # detect.py, render.py (Python 3.11+ 표준 라이브러리)
-  templates/          # 모듈별 템플릿
+  templates/          # 모듈별 템플릿(이 저장소의 문서가 아니다)
 tests/                # 생성 결과·hook·스크립트 테스트
 ```
+
+`templates/`의 문서는 대상 프로젝트에서 **켠 모듈만** 만들어진다. 루트에는 `AGENTS.md`·`CLAUDE.md`·`README.md`(공개 저장소면 `SECURITY.md`)만 생기고, 나머지 문서는 `docs/` 아래에 생긴다(예: `product` 모듈 → `docs/PRD.md`). 이 저장소 자신은 small 프리셋이라 `docs/`에 TASKS·DECISIONS만 있다.
 
 ## 개발
 

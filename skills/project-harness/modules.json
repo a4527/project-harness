@@ -23,7 +23,8 @@
         {"src": "core/README.md", "dest": "README.md", "kind": "seed"},
         {"src": "core/editorconfig", "dest": ".editorconfig", "kind": "seed"},
         {"src": "core/gitattributes", "dest": ".gitattributes", "kind": "seed"},
-        {"src": "core/SECURITY.md", "dest": "SECURITY.md", "kind": "seed", "when": "public"}
+        {"src": "core/SECURITY.md", "dest": "SECURITY.md", "kind": "seed", "when": "public"},
+        {"src": "core/gitignore", "dest": ".gitignore", "kind": "lines"}
       ],
       "doc_rows": [["프로젝트 소개·설치·실행", "README.md"]],
       "change_rows": [["설치·실행 방법", "`README.md`"]]

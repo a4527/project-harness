@@ -6,7 +6,7 @@
 
 | 모듈 | 하는 일 |
 | --- | --- |
-| core | AGENTS.md(작업 순서·문서 지도·위험한 작업·환경 함정), CLAUDE.md(`@AGENTS.md`), README, `.editorconfig`, `.gitattributes`. 공개 저장소면 SECURITY.md |
+| core | AGENTS.md(작업 순서·문서 지도·위험한 작업·환경 함정), CLAUDE.md(`@AGENTS.md`), README, `.editorconfig`, `.gitattributes`, `.gitignore`(`.env`·`.tools/`와 스택별 항목. 기존 줄은 두고 없는 줄만 추가). 공개 저장소면 SECURITY.md |
 | githooks | pre-commit(main 직접 커밋·5MB 초과 파일·민감 파일명·Gitleaks), commit-msg(Conventional Commits), pre-push(전체 이력 Gitleaks), 버전·체크섬 고정 Gitleaks 설치 스크립트 |
 | verify | `scripts/verify.py` + `.harness/verify.toml`. 변경 경로에 맞는 검사만 실행하고 CI도 같은 설정을 쓴다 |
 
