@@ -1,0 +1,19 @@
+#!/bin/sh
+# project-harness: 커밋 메시지 첫 줄이 Conventional Commits 형식인지 확인한다.
+set -eu
+
+first_line=$(head -n 1 "$1")
+
+case "$first_line" in
+    Merge\ *|Revert\ *|fixup!\ *|squash!\ *|amend!\ *) exit 0 ;;
+esac
+
+if printf '%s\n' "$first_line" | grep -Eq '^(feat|fix|docs|refactor|test|chore|perf|build|ci|style|revert)(\([a-z0-9._/-]+\))?!?: .+'; then
+    exit 0
+fi
+
+echo "Commit blocked: 첫 줄을 Conventional Commits 형식으로 쓴다." >&2
+echo "  예) feat: 로그인 유지 기간 추가 / fix(api): 빈 응답 처리" >&2
+echo "  타입: feat fix docs refactor test chore perf build ci style revert" >&2
+echo "  현재: $first_line" >&2
+exit 1

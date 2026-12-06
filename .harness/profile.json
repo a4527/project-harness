@@ -1,0 +1,55 @@
+{
+  "name": "project-harness",
+  "description": "프로젝트 성격을 물어 필요한 문서·hook·스크립트만 만드는 에이전트 스킬(Claude Code·Codex 공통).",
+  "preset": "small",
+  "add": [
+    "doc-lint"
+  ],
+  "public": false,
+  "invariants": [
+    "같은 프로필이면 같은 결과가 나온다. 파일 내용은 `render.py`와 템플릿이 정하고, 모델이 즉석에서 쓰지 않는다.",
+    "사용자 저장소의 기존 파일을 덮어쓰지 않는다. seed는 건너뛰고, managed는 `harness` 구간만, tool은 하네스가 쓴 그대로일 때만 바꾼다.",
+    "스킬과 생성물은 Python 3.11+ 표준 라이브러리만 쓴다. 생성된 스크립트는 넓은 ruff 규칙(`pyproject.toml`)을 통과한다.",
+    "Claude Code와 Codex가 같은 내용을 읽는다. 공통 규칙은 AGENTS.md에, 도구 전용은 CLAUDE.md나 선택 모듈에만 둔다."
+  ],
+  "pitfalls": [
+    "`templates/`의 `.py`는 `{{default_branch}}` 같은 자리표시자를 문자열 안에만 둔다. 그래야 ruff와 테스트가 템플릿 파일을 그대로 검사할 수 있다.",
+    "`ruff check --fix`가 `tests/helpers.py`의 재노출 import를 지울 수 있다. `__all__`을 유지한다."
+  ],
+  "stack": [
+    "python"
+  ],
+  "verify_groups": [
+    {
+      "name": "python",
+      "paths": [
+        "**/*.py",
+        "skills/**",
+        "pyproject.toml",
+        "tests/**"
+      ],
+      "commands": [
+        "{python} -m ruff check .",
+        "{python} -m ruff format --check .",
+        "{python} -m unittest discover -s tests -t tests"
+      ],
+      "requires": []
+    }
+  ],
+  "ci_setup": [
+    "python -m pip install -r requirements-dev.txt"
+  ],
+  "node_dirs": [],
+  "docs_exclude": [
+    "skills/project-harness/templates/"
+  ],
+  "modules": [
+    "core",
+    "githooks",
+    "verify",
+    "tasks",
+    "decisions",
+    "doc-lint"
+  ],
+  "harness_version": "0.1.0"
+}

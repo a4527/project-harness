@@ -1,0 +1,12 @@
+# 줄바꿈을 LF로 고정한다(WSL·Windows·macOS가 섞여도 diff가 흔들리지 않게).
+* text=auto eol=lf
+
+*.sh text eol=lf
+.githooks/* text eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary

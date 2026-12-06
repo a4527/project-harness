@@ -1,0 +1,17 @@
+#!/bin/sh
+# project-harness: push 전에 추적 중인 민감 파일명과 Git 전체 이력의 비밀값을 검사한다.
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+python3 "$repo_root/scripts/check_secrets.py" --tracked
+
+if [ -x "$repo_root/.tools/gitleaks" ]; then
+    scanner="$repo_root/.tools/gitleaks"
+elif command -v gitleaks >/dev/null 2>&1; then
+    scanner=gitleaks
+else
+    echo "Push blocked: Gitleaks가 없다. scripts/install_gitleaks.sh를 실행한다." >&2
+    exit 1
+fi
+
+exec "$scanner" git --redact --no-banner .

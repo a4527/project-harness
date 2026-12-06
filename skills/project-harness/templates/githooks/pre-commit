@@ -1,0 +1,26 @@
+#!/bin/sh
+# project-harness: main 직접 커밋·대용량 파일·민감 파일명·비밀값을 커밋 전에 막는다.
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+
+branch=$(git symbolic-ref --short -q HEAD || true)
+if [ "$branch" = "{{default_branch}}" ] && [ "${HARNESS_ALLOW_MAIN_COMMIT:-}" != "1" ]; then
+    echo "Commit blocked: '{{default_branch}}'에 직접 커밋하지 않는다. 작업 브랜치를 만든다(git switch -c type/name)." >&2
+    echo "  (초기 커밋처럼 꼭 필요하면 HARNESS_ALLOW_MAIN_COMMIT=1 git commit ...)" >&2
+    exit 1
+fi
+
+# 민감 파일명과 대용량 파일(기본 5MB, HARNESS_MAX_FILE_BYTES로 조정)
+python3 "$repo_root/scripts/check_secrets.py"
+
+if [ -x "$repo_root/.tools/gitleaks" ]; then
+    scanner="$repo_root/.tools/gitleaks"
+elif command -v gitleaks >/dev/null 2>&1; then
+    scanner=gitleaks
+else
+    echo "Commit blocked: Gitleaks가 없다. scripts/install_gitleaks.sh를 실행한다." >&2
+    exit 1
+fi
+
+exec "$scanner" git --pre-commit --staged --redact --no-banner .

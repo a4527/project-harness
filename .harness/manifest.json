@@ -1,0 +1,22 @@
+{
+  "harness_version": "0.1.0",
+  "note": "project-harness가 마지막으로 쓴 tool·seed 파일의 sha256. 재실행 때 사람이 고쳤는지 판단한다.",
+  "files": [
+    [".editorconfig", "c48507af6f4d5e5a7815d20c0006ed46b392cec687cb30297ef27382af8c724e"],
+    [".gitattributes", "32d5dde8aae504eef825bd09ead5384c394d9e3867429892909977ad5ca468e9"],
+    [".githooks/commit-msg", "2bcdea1e0b2674bb1d604b07d5bfae0c738ea804d81f548f80928bfe87ffbfe9"],
+    [".githooks/pre-commit", "93f173ef47f2b5a39de318223a5ca18c1d4e9c7bae7cc357521f03bd7eeab8ec"],
+    [".githooks/pre-push", "df3c867712eb1e023dd4c06850106ea724bd7faf866dfac421defe9a4c13e27d"],
+    [".gitleaks.toml", "543db464aef261a49fad0cb2fe744f5823b5759054207037cd455f0f80524265"],
+    [".harness/verify.toml", "0433a88b670280e06de3bad09bd6911e13b744ba60c43505bb893c9ccbc5eb9f"],
+    ["AGENTS.md", "d8b5283038971f50c2fd70c3da54930f59bf31ffe26e9fef8b82568d61039310"],
+    ["CLAUDE.md", "f301f98e67f9b76bc2f1cc41f92c98ba4a048c850a63d590fa19152c08d78144"],
+    ["docs/DECISIONS.md", "778fe4a44a01a8e740a6daf44fb74b7fbdf8a545511dfa48a4875827b4776b7e"],
+    ["docs/TASKS.md", "2cbbc0981c0a9da3421a1bd1a46101227cfb950eb7d819e0f1983356a903b81a"],
+    ["scripts/check_docs.py", "e3163aad1a4212bb3570e6beded9e924f78c6ea266e5e7c7db29d2944af5c0b5"],
+    ["scripts/check_secrets.py", "c6f35e6a9f3f2edaba1387c7eac2d7683d6ecc064e2019d792236162290e5089"],
+    ["scripts/install_gitleaks.sh", "1e3007db5bb3f311dbfa0b42f1f8cecf18858dd27902c5b18c80ec33a8e2516d"],
+    ["scripts/new.py", "6a76b5a774dbdde8fd0fc1c8c10db88dbe6b8f8b14ec80e494fdac93a627477e"],
+    ["scripts/verify.py", "6a4f890be1990fc44632bd795c6a891dcf08cfe5de2883af99753cd9780c0643"]
+  ]
+}

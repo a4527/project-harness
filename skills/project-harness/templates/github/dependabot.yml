@@ -1,0 +1,4 @@
+# project-harness: 의존성과 GitHub Actions(SHA 고정 포함)를 매주 확인해 PR을 연다.
+version: 2
+updates:
+{{dependabot_updates}}

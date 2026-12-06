@@ -1,0 +1,171 @@
+{
+  "presets": {
+    "small": ["core", "githooks", "verify", "tasks", "decisions"],
+    "service": [
+      "core", "githooks", "verify", "tasks", "decisions",
+      "product", "design", "conventions", "changelog", "doc-lint", "github"
+    ],
+    "full": [
+      "core", "githooks", "verify", "tasks", "decisions",
+      "product", "design", "conventions", "changelog", "doc-lint", "github",
+      "adr", "progress", "ops", "proposals", "eval", "claude-hooks"
+    ]
+  },
+  "always": ["core", "githooks", "verify"],
+  "doc_modules": ["tasks", "decisions", "adr", "product", "design", "conventions", "progress", "changelog", "ops", "proposals", "eval"],
+  "doc_lint_threshold": 3,
+  "modules": {
+    "core": {
+      "title": "에이전트 안내·기본 설정",
+      "files": [
+        {"src": "core/AGENTS.md", "dest": "AGENTS.md", "kind": "managed"},
+        {"src": "core/CLAUDE.md", "dest": "CLAUDE.md", "kind": "managed"},
+        {"src": "core/README.md", "dest": "README.md", "kind": "seed"},
+        {"src": "core/editorconfig", "dest": ".editorconfig", "kind": "seed"},
+        {"src": "core/gitattributes", "dest": ".gitattributes", "kind": "seed"},
+        {"src": "core/SECURITY.md", "dest": "SECURITY.md", "kind": "seed", "when": "public"}
+      ],
+      "doc_rows": [["프로젝트 소개·설치·실행", "README.md"]],
+      "change_rows": [["설치·실행 방법", "`README.md`"]]
+    },
+    "githooks": {
+      "title": "Git hook과 비밀값 검사",
+      "files": [
+        {"src": "githooks/pre-commit", "dest": ".githooks/pre-commit", "kind": "tool", "exec": true},
+        {"src": "githooks/commit-msg", "dest": ".githooks/commit-msg", "kind": "tool", "exec": true},
+        {"src": "githooks/pre-push", "dest": ".githooks/pre-push", "kind": "tool", "exec": true},
+        {"src": "githooks/check_secrets.py", "dest": "scripts/check_secrets.py", "kind": "tool", "exec": true},
+        {"src": "githooks/install_gitleaks.sh", "dest": "scripts/install_gitleaks.sh", "kind": "tool", "exec": true},
+        {"src": "githooks/gitleaks.toml", "dest": ".gitleaks.toml", "kind": "seed"}
+      ]
+    },
+    "verify": {
+      "title": "변경 경로 기반 로컬 검증",
+      "files": [
+        {"src": "verify/verify.py", "dest": "scripts/verify.py", "kind": "tool", "exec": true},
+        {"src": "verify/verify.toml", "dest": ".harness/verify.toml", "kind": "seed"}
+      ],
+      "change_rows": [["검사 명령·검사 경로", "`.harness/verify.toml`(CI가 같은 파일을 쓴다)"]]
+    },
+    "tasks": {
+      "title": "작업 목록",
+      "files": [
+        {"src": "tasks/TASKS.md", "dest": "docs/TASKS.md", "kind": "seed"},
+        {"src": "scaffold/new.py", "dest": "scripts/new.py", "kind": "tool", "exec": true}
+      ],
+      "doc_rows": [["무슨 작업이 남았고 무엇을 확인해야 완료인가", "docs/TASKS.md"]],
+      "change_rows": [["작업 상태·수용 기준", "`docs/TASKS.md`"]]
+    },
+    "decisions": {
+      "title": "결정 기록",
+      "files": [
+        {"src": "decisions/DECISIONS.md", "dest": "docs/DECISIONS.md", "kind": "seed"},
+        {"src": "scaffold/new.py", "dest": "scripts/new.py", "kind": "tool", "exec": true}
+      ],
+      "doc_rows": [["무엇이 언제 결정됐고 지금 유효한가", "docs/DECISIONS.md"]],
+      "change_rows": [["오래 유지될 선택과 그 이유", "`docs/DECISIONS.md`{{#if adr}}, 큰 결정은 `docs/adr/`{{/if}}"]],
+      "agents_fragment": "decisions/agents.md"
+    },
+    "adr": {
+      "title": "ADR(대안·절충 기록)",
+      "requires": ["decisions"],
+      "files": [{"src": "adr/_TEMPLATE.md", "dest": "docs/adr/_TEMPLATE.md", "kind": "seed"}],
+      "doc_rows": [["중요한 선택의 대안·절충·재검토 조건", "docs/adr/"]]
+    },
+    "product": {
+      "title": "제품 요구사항",
+      "files": [{"src": "product/PRD.md", "dest": "docs/PRD.md", "kind": "seed"}],
+      "doc_rows": [["무엇을 제공하고 어떤 약속·제약을 지키는가", "docs/PRD.md"]],
+      "change_rows": [["제품 범위·사용자 약속", "`docs/PRD.md`"]]
+    },
+    "design": {
+      "title": "설계",
+      "files": [
+        {"src": "design/DESIGN.md", "dest": "docs/DESIGN.md", "kind": "seed"},
+        {"src": "design/API.md", "dest": "docs/design/API.md", "kind": "seed", "when": "design_api"},
+        {"src": "design/DATA.md", "dest": "docs/design/DATA.md", "kind": "seed", "when": "design_data"}
+      ],
+      "doc_rows": [
+        ["구조·데이터 흐름·경계를 어떻게 구현하는가", "docs/DESIGN.md"],
+        ["외부 API 요청·응답·오류 형식", "docs/design/API.md", "design_api"],
+        ["저장 모델·접근 패턴", "docs/design/DATA.md", "design_data"]
+      ],
+      "change_rows": [["구조·데이터 흐름·외부 계약", "`docs/DESIGN.md`{{#if design_api}}, `docs/design/API.md`{{/if}}{{#if design_data}}, `docs/design/DATA.md`{{/if}}"]]
+    },
+    "conventions": {
+      "title": "이름 규칙과 용어",
+      "files": [{"src": "conventions/CONVENTIONS.md", "dest": "docs/CONVENTIONS.md", "kind": "seed"}],
+      "doc_rows": [["이름 규칙과 도메인 용어의 뜻", "docs/CONVENTIONS.md"]],
+      "change_rows": [["새 도메인 용어·이름 규칙", "`docs/CONVENTIONS.md`"]]
+    },
+    "progress": {
+      "title": "진행 현황·일일 기록",
+      "files": [
+        {"src": "progress/PROGRESS.md", "dest": "docs/PROGRESS.md", "kind": "seed"},
+        {"src": "progress/worklog_TEMPLATE.md", "dest": "docs/worklogs/_TEMPLATE.md", "kind": "seed"},
+        {"src": "progress/wrapup_SKILL.md", "dest": ".agents/skills/wrapup/SKILL.md", "kind": "tool"},
+        {"link": "../../.agents/skills/wrapup", "dest": ".claude/skills/wrapup", "kind": "symlink"}
+      ],
+      "doc_rows": [
+        ["지금 어디까지 왔고 다음 세션은 어디서 시작하나", "docs/PROGRESS.md"],
+        ["그날 무엇을 어떤 조건으로 확인했나", "docs/worklogs/"]
+      ],
+      "change_rows": [["진행 상황", "`docs/PROGRESS.md`, 그날의 `docs/worklogs/YYYY-MM-DD.md`"]],
+      "agents_fragment": "progress/agents.md"
+    },
+    "changelog": {
+      "title": "변경 이력",
+      "files": [{"src": "changelog/CHANGELOG.md", "dest": "docs/CHANGELOG.md", "kind": "seed"}],
+      "doc_rows": [["사용자에게 의미 있는 무엇이 바뀌었나", "docs/CHANGELOG.md"]],
+      "change_rows": [["사용자에게 보이는 변경", "`docs/CHANGELOG.md`"]]
+    },
+    "ops": {
+      "title": "배포·운영",
+      "files": [
+        {"src": "ops/RUNBOOK.md", "dest": "docs/RUNBOOK.md", "kind": "seed"},
+        {"src": "ops/TROUBLESHOOTING.md", "dest": "docs/TROUBLESHOOTING.md", "kind": "seed"}
+      ],
+      "doc_rows": [
+        ["배포·운영 절차", "docs/RUNBOOK.md"],
+        ["재발할 수 있는 문제의 진단·해결", "docs/TROUBLESHOOTING.md"]
+      ],
+      "change_rows": [["배포·운영 절차", "`docs/RUNBOOK.md`(절차는 이 파일 하나에만 둔다)"]],
+      "agents_fragment": "ops/agents.md"
+    },
+    "proposals": {
+      "title": "제안·비교",
+      "files": [{"src": "proposals/INDEX.md", "dest": "docs/proposals/INDEX.md", "kind": "seed"}],
+      "doc_rows": [["미승인 후보를 어떤 근거로 비교하는가", "docs/proposals/INDEX.md"]]
+    },
+    "eval": {
+      "title": "품질 측정",
+      "files": [{"src": "eval/README.md", "dest": "docs/evaluations/README.md", "kind": "seed"}],
+      "doc_rows": [["품질을 어떤 조건에서 측정했고 결과는 어떤가", "docs/evaluations/README.md"]],
+      "change_rows": [["모델·프롬프트·평가 기준", "`docs/evaluations/`에 측정 기록"]],
+      "agents_fragment": "eval/agents.md"
+    },
+    "doc-lint": {
+      "title": "문서 링크·ID 검사",
+      "files": [{"src": "doc-lint/check_docs.py", "dest": "scripts/check_docs.py", "kind": "tool", "exec": true}]
+    },
+    "github": {
+      "title": "GitHub PR·CI·의존성 업데이트",
+      "files": [
+        {"src": "github/pull_request_template.md", "dest": ".github/pull_request_template.md", "kind": "managed"},
+        {"src": "github/checks.yml", "dest": ".github/workflows/checks.yml", "kind": "seed"},
+        {"src": "github/secret-scan.yml", "dest": ".github/workflows/secret-scan.yml", "kind": "seed"},
+        {"src": "github/dependabot.yml", "dest": ".github/dependabot.yml", "kind": "seed"},
+        {"src": "github/setup_branch_protection.sh", "dest": "scripts/setup_branch_protection.sh", "kind": "tool", "exec": true}
+      ],
+      "change_rows": [["브랜치·PR·CI 운영", "`AGENTS.md`, 필요하면 `.github/`"]]
+    },
+    "claude-hooks": {
+      "title": "Claude Code 위험 명령 차단·세션 상황 주입",
+      "files": [
+        {"src": "claude-hooks/settings.json", "dest": ".claude/settings.json", "kind": "seed"},
+        {"src": "claude-hooks/guard.py", "dest": ".claude/hooks/guard.py", "kind": "tool", "exec": true},
+        {"src": "claude-hooks/session_context.py", "dest": ".claude/hooks/session_context.py", "kind": "tool", "exec": true}
+      ]
+    }
+  }
+}

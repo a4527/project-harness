@@ -1,0 +1,9 @@
+# Gitleaks 설정. 기본 규칙을 그대로 쓰고, 확인된 오탐만 이유와 함께 예외로 둔다.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "project-harness 관리 파일의 해시(비밀값 아님)"
+paths = [
+  '''^\.harness/manifest\.json$''',
+]
