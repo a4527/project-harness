@@ -1,0 +1,22 @@
+# project-harness: 비밀값과 로컬 도구
+.env
+.env.*
+!.env.example
+!.env.*.example
+.tools/
+{{#if stack.python}}
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+{{/if}}{{#if stack.node}}
+# Node
+node_modules/
+{{/if}}{{#if stack.terraform}}
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+{{/if}}

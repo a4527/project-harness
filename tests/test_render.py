@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import unittest
 
-from helpers import TempRepo, actions, profile, render, run_py
+from helpers import TempRepo, actions, git, profile, render, run_py
 
 LEFTOVER_RE = re.compile(r"(?<!\$)\{\{[#/]?\w")
 
@@ -166,6 +166,33 @@ class RerunTest(unittest.TestCase):
             render.render(profile(preset="small", default_branch="trunk"), repo)
             self.assertIn("origin/trunk", verify.read_text(encoding="utf-8"))
             self.assertIn("# 사람이 고침", new.read_text(encoding="utf-8"))
+
+    def test_gitignore_ignores_env_and_keeps_existing_lines(self):
+        with TempRepo() as repo:
+            (repo / ".gitignore").write_text("dist/\n.env\n", encoding="utf-8")
+            render.render(profile(preset="small", stack=["python", "node"]), repo)
+            text = (repo / ".gitignore").read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("dist/\n.env\n"))
+            self.assertEqual(text.count(".env\n"), 1)
+            for line in (
+                ".env.*",
+                "!.env.example",
+                ".tools/",
+                "__pycache__/",
+                "node_modules/",
+            ):
+                self.assertIn(line, text.splitlines())
+            for name in (".env", ".env.local", ".tools/gitleaks"):
+                self.assertEqual(
+                    git(repo, "check-ignore", "-q", name).returncode, 0, name
+                )
+            self.assertNotEqual(
+                git(repo, "check-ignore", "-q", ".env.example").returncode, 0
+            )
+            report = actions(
+                render.render(profile(preset="small", stack=["python", "node"]), repo)
+            )
+            self.assertEqual(report[".gitignore"], "유지")
 
     def test_force_tools_overwrites_edited_tool(self):
         with TempRepo() as repo:
