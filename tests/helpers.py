@@ -24,6 +24,7 @@ BASE_PROFILE = {
     "public": True,
     "design_api": True,
     "design_data": True,
+    "product_flows": True,
     "invariants": ["사용자 데이터는 요청 후 30일 안에 지운다"],
     "date": "2026-12-06",
     "stack": ["python"],

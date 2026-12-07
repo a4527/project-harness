@@ -81,7 +81,7 @@ python3 scripts/check_docs.py          # doc-lint 모듈이 있을 때
 
 ## 모듈 추가·변경
 
-1. `<target>/.harness/profile.json`을 읽고 `add`/`remove`만 바꾼 프로필을 만든다. `modules`·`harness_version` 키는 지운다(render가 다시 계산).
+1. `<target>/.harness/profile.json`을 읽고 `add`/`remove`나 하위 문서 플래그(`product_flows`·`design_api`·`design_data`)만 바꾼 프로필을 만든다. 플래그로 새로 생기는 문서는 기존 seed 문서(PRD 등)에 링크가 없으니 사용자에게 알린다. `modules`·`harness_version` 키는 지운다(render가 다시 계산).
 2. `render.py --dry-run`으로 바뀌는 파일을 보여주고 확인 후 실행한다.
 3. 모듈을 빼도 이미 만든 문서는 지우지 않는다. 지울지는 사용자에게 묻는다. AGENTS.md 문서 지도에서는 자동으로 빠진다.
 4. `--force-tools`는 사람이 고친 스크립트를 덮어쓴다. 사용자가 원할 때만 쓴다.

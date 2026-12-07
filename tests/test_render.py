@@ -83,7 +83,11 @@ class GeneratedOutputTest(unittest.TestCase):
         with TempRepo() as repo:
             render.render(
                 profile(
-                    preset="service", public=False, design_api=False, design_data=False
+                    preset="service",
+                    public=False,
+                    design_api=False,
+                    design_data=False,
+                    product_flows=False,
                 ),
                 repo,
             )
@@ -92,6 +96,37 @@ class GeneratedOutputTest(unittest.TestCase):
             self.assertNotIn(
                 "design/", (repo / "docs" / "DESIGN.md").read_text(encoding="utf-8")
             )
+            self.assertFalse((repo / "docs" / "product" / "USE_CASES.md").exists())
+            prd = (repo / "docs" / "PRD.md").read_text(encoding="utf-8")
+            self.assertNotIn("USE_CASES", prd)
+            self.assertNotIn("{{", prd)
+            self.assertNotIn(
+                "USE_CASES", (repo / "AGENTS.md").read_text(encoding="utf-8")
+            )
+
+    def test_product_flows_adds_use_case_doc(self):
+        with TempRepo() as repo:
+            render.render(profile(preset="service"), repo)
+            use_cases = repo / "docs" / "product" / "USE_CASES.md"
+            self.assertTrue(use_cases.exists())
+            prd = (repo / "docs" / "PRD.md").read_text(encoding="utf-8")
+            self.assertIn("(product/USE_CASES.md)", prd)
+            self.assertIn("| 유스케이스 |", prd)
+            self.assertNotIn("{{", prd)
+            self.assertIn(
+                "docs/product/USE_CASES.md",
+                (repo / "AGENTS.md").read_text(encoding="utf-8"),
+            )
+
+    def test_product_flows_reaches_existing_setup(self):
+        """이미 PRD가 있는 저장소도 플래그를 켜고 다시 렌더하면 문서가 추가된다."""
+        with TempRepo() as repo:
+            render.render(profile(preset="service", product_flows=False), repo)
+            prd = repo / "docs" / "PRD.md"
+            before = prd.read_bytes()
+            render.render(profile(preset="service"), repo)
+            self.assertTrue((repo / "docs" / "product" / "USE_CASES.md").exists())
+            self.assertEqual(prd.read_bytes(), before)
 
     def test_hooks_and_scripts_are_executable(self):
         with TempRepo() as repo:

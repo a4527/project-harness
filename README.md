@@ -27,7 +27,7 @@
 | 프리셋 | 대상 | 문서 |
 | --- | --- | --- |
 | small | 혼자 짧게, 라이브러리·CLI | AGENTS.md, TASKS, DECISIONS |
-| service | 웹·API 서비스 | + PRD, DESIGN, CONVENTIONS, CHANGELOG, GitHub CI |
+| service | 웹·API 서비스 | + PRD(필요하면 유스케이스·사용 흐름), DESIGN, CONVENTIONS, CHANGELOG, GitHub CI |
 | full | 팀 또는 장기 운영 | + ADR, PROGRESS·worklog·wrapup, RUNBOOK, 제안, 품질 측정, Claude hook |
 
 모든 프리셋에 git hook(main 직접 커밋·대용량·민감 파일·Gitleaks·커밋 메시지)과 `scripts/verify.py`가 들어간다. 모듈 목록과 켜는 기준은 [references/modules.md](skills/project-harness/references/modules.md)에 있다.

@@ -6,7 +6,7 @@
 
 | # | 질문 | 선택지 | 결정하는 것 |
 | --- | --- | --- | --- |
-| 1 | 어떤 프로젝트인가? | 라이브러리·CLI / 웹·API 서비스 / 인프라 / 데이터·ML·LLM 앱 / 기타 | 프리셋, `design_api`, `eval` |
+| 1 | 어떤 프로젝트인가? | 라이브러리·CLI / 웹·API 서비스 / 인프라 / 데이터·ML·LLM 앱 / 기타 | 프리셋, `design_api`, `product_flows`, `eval` |
 | 2 | 누가, 얼마나 오래 하나? | 혼자 며칠~몇 주 / 혼자 몇 달 이상 / 팀 | 프리셋, `progress`, `adr` |
 | 3 | 실제로 배포·운영하나? | 아니오 / 배포만 / 운영(장애 대응 포함) | `ops`, `changelog` |
 | 4 | 외부에 약속하는 API·데이터 형식이 있나? | 없음 / API / 저장 데이터 모델 / 둘 다 | `design_api`, `design_data` |
@@ -30,6 +30,7 @@ Claude Code를 쓰면 `claude-hooks`(위험 명령 차단·세션 상황 주입)
 - 배포·운영이면 `ops` 추가, 배포가 없으면 `changelog` 제거 검토
 - 혼자 몇 달 이상이면 `progress` 추가(세션 간 연속성)
 - LLM·ML 품질 측정이면 `eval` 추가
+- `product`가 켜지고 1번 답이 웹·API 서비스나 데이터·ML·LLM 앱이면 `product_flows: true`를 제안한다(여러 단계를 거치는 사용 흐름이 없다고 하면 끈다). 질문을 따로 늘리지 않고 추천 확인 때 함께 보여준다
 - GitHub를 안 쓰면 `github` 제거
 - full인데 제안 비교가 드물면 `proposals` 제거
 - 문서 모듈이 3개 이상이면 `doc-lint`가 자동으로 켜진다
@@ -50,6 +51,7 @@ Claude Code를 쓰면 `claude-hooks`(위험 명령 차단·세션 상황 주입)
   "public": false,
   "design_api": true,
   "design_data": false,
+  "product_flows": true,
   "default_branch": "main",
   "invariants": ["사용자 데이터는 삭제 요청 후 30일 안에 지운다"],
   "pitfalls": []
