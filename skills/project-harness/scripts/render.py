@@ -93,7 +93,7 @@ def fill_from_detection(profile: dict, target: Path) -> dict:
 def build_flags(profile: dict, modules: list[str]) -> dict:
     # 모듈 이름이 곧 플래그다(예: {{#if github}}는 github 모듈이 켜졌을 때).
     flags = dict.fromkeys(modules, True)
-    for key in ("public", "design_api", "design_data"):
+    for key in ("public", "design_api", "design_data", "product_flows"):
         flags[key] = bool(profile.get(key))
     for name in profile.get("stack", []):
         flags[f"stack.{name}"] = True

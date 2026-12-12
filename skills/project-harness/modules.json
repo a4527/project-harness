@@ -75,9 +75,15 @@
     },
     "product": {
       "title": "제품 요구사항",
-      "files": [{"src": "product/PRD.md", "dest": "docs/PRD.md", "kind": "seed"}],
-      "doc_rows": [["무엇을 제공하고 어떤 약속·제약을 지키는가", "docs/PRD.md"]],
-      "change_rows": [["제품 범위·사용자 약속", "`docs/PRD.md`"]]
+      "files": [
+        {"src": "product/PRD.md", "dest": "docs/PRD.md", "kind": "seed"},
+        {"src": "product/USE_CASES.md", "dest": "docs/product/USE_CASES.md", "kind": "seed", "when": "product_flows"}
+      ],
+      "doc_rows": [
+        ["무엇을 제공하고 어떤 약속·제약을 지키는가", "docs/PRD.md"],
+        ["누가 무엇을 하려 하고 어떤 단계·분기를 거치는가", "docs/product/USE_CASES.md", "product_flows"]
+      ],
+      "change_rows": [["제품 범위·사용자 약속", "`docs/PRD.md`{{#if product_flows}}, 사용 흐름이 바뀌면 `docs/product/USE_CASES.md`{{/if}}"]]
     },
     "design": {
       "title": "설계",
